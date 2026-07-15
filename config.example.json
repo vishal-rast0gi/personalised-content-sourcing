@@ -1,0 +1,214 @@
+{
+  "apify_token": "REPLACE_WITH_APIFY_TOKEN",
+  "mongo_uri": "mongodb+srv://USER:PASS@CLUSTER.mongodb.net/?retryWrites=true&w=majority",
+  "db_name": "personalized_content",
+  "actors": {
+    "instagram-hashtag": {
+      "actor_id": "breathtaking_anthem/instagram-hashtag-posts-scraper",
+      "input": {
+        "hashtag": "{query}",
+        "scrape_type": "top",
+        "max_items": 200
+      },
+      "field_map": {
+        "shortcode": [
+          "shortcode",
+          "id"
+        ],
+        "video_url": "video_url",
+        "views": [
+          "play_count",
+          "ig_play_count"
+        ],
+        "author": "author.username",
+        "post_timestamp": "taken_at_timestamp",
+        "duration_secs": "duration_seconds"
+      },
+      "filters": {
+        "min_views": 10000,
+        "require_fields": [
+          "video_url"
+        ]
+      }
+    },
+    "instagram-profile-reels": {
+      "actor_id": "apify/instagram-reel-scraper",
+      "input": {
+        "username": "{queries}",
+        "resultsLimit": 30
+      },
+      "field_map": {
+        "shortcode": "shortCode",
+        "video_url": "videoUrl",
+        "views": "videoViewCount",
+        "author": "ownerUsername",
+        "caption": "caption",
+        "post_timestamp": "timestamp",
+        "duration_secs": "videoDuration"
+      }
+    },
+    "instagram-keyword-search": {
+      "actor_id": "apify/instagram-scraper",
+      "input": {
+        "search": "{query}",
+        "searchType": "hashtag",
+        "resultsType": "posts",
+        "resultsLimit": 50
+      },
+      "field_map": {
+        "shortcode": "shortCode",
+        "video_url": "videoUrl",
+        "views": "videoViewCount",
+        "author": "ownerUsername",
+        "caption": "caption",
+        "post_timestamp": "timestamp",
+        "duration_secs": "videoDuration"
+      },
+      "filters": {
+        "require_fields": [
+          "video_url"
+        ]
+      }
+    },
+    "pinterest-video-search": {
+      "actor_id": "memo23/pinterest-scraper",
+      "input": {
+        "searchQueries": "{queries}",
+        "searchScope": "videos",
+        "maxItems": 25
+      },
+      "field_map": {
+        "shortcode": "id",
+        "video_url": [
+          "videos.video_list.V_720P.url",
+          "videos.video_list.V_HLSV4.url"
+        ],
+        "url": "url",
+        "author": "pinner.username",
+        "caption": [
+          "title",
+          "grid_title",
+          "description"
+        ],
+        "post_timestamp": "created_at",
+        "likes": "repin_count"
+      },
+      "filters": {
+        "require_fields": [
+          "video_url"
+        ]
+      }
+    },
+    "pinterest-profile": {
+      "actor_id": "memo23/pinterest-scraper",
+      "input": {
+        "startUrls": [
+          "https://www.pinterest.com/{query}/"
+        ],
+        "maxItems": 30
+      },
+      "field_map": {
+        "shortcode": "id",
+        "video_url": [
+          "videos.video_list.V_720P.url",
+          "videos.video_list.V_HLSV4.url"
+        ],
+        "url": "url",
+        "author": "pinner.username",
+        "caption": [
+          "title",
+          "grid_title",
+          "description"
+        ],
+        "post_timestamp": "created_at",
+        "likes": "repin_count"
+      },
+      "filters": {
+        "require_fields": [
+          "video_url"
+        ]
+      }
+    },
+    "ig-keyword": {
+      "actor_id": "apidojo/instagram-scraper-api",
+      "input": {
+        "keywords": "{queries}",
+        "maxItems": 350
+      },
+      "source_value_field": "inputSource",
+      "field_map": {
+        "shortcode": [
+          "code",
+          "id"
+        ],
+        "video_url": "video.url",
+        "url": "url",
+        "author": "owner.username",
+        "caption": "caption",
+        "likes": "likeCount",
+        "views": [
+          "video.viewCount",
+          "videoViewCount",
+          "playCount"
+        ],
+        "duration_secs": "video.duration",
+        "width": "video.width",
+        "height": "video.height",
+        "post_timestamp": [
+          "createdAt",
+          "timestamp",
+          "takenAt"
+        ]
+      },
+      "filters": {
+        "require_fields": [
+          "video_url"
+        ],
+        "min_width": 640,
+        "min_aspect": 1.6
+      }
+    }
+  },
+  "sources": [
+    {
+      "name": "bollywood-hashtags",
+      "type": "hashtag",
+      "actor": "instagram-hashtag",
+      "enabled": true,
+      "queries": [
+        "bollywood",
+        "shahrukhkhan",
+        "bollywoodreels"
+      ]
+    },
+    {
+      "name": "fav-creators",
+      "type": "profile",
+      "actor": "instagram-profile-reels",
+      "enabled": true,
+      "queries": [
+        "instantbollywood",
+        "filmygyan"
+      ]
+    },
+    {
+      "name": "trending-keywords",
+      "type": "keyword",
+      "actor": "instagram-keyword-search",
+      "enabled": false,
+      "queries": [
+        "streetfood",
+        "travelindia"
+      ]
+    },
+    {
+      "name": "shiv-pinterest-videos",
+      "type": "keyword",
+      "actor": "pinterest-video-search",
+      "enabled": false,
+      "queries": [
+        "shiv video"
+      ]
+    }
+  ]
+}

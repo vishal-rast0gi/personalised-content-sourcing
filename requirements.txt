@@ -1,0 +1,9 @@
+apify-client>=1.6.0
+pymongo>=4.6.0
+certifi>=2024.1.0
+rich>=13.0.0
+boto3>=1.34.0
+requests>=2.31.0
+fastapi>=0.111.0
+uvicorn>=0.29.0
+yt-dlp>=2024.1.0            # download_urls.py: HLS/mp4 download (needs ffmpeg on PATH)

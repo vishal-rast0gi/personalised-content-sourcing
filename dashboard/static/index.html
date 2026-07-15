@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content Sourcing — Gallery</title>
+<style>
+  :root { --bg:#0d1117; --panel:#161b22; --border:#272e3a; --text:#e6edf3; --muted:#8b949e;
+    --accent:#f0883e; --ig:#d6336c; --pin:#c8232c; --ok:#3fb950; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+    font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  header { position:sticky; top:0; z-index:10; background:var(--panel); border-bottom:1px solid var(--border); padding:14px 20px; }
+  h1 { margin:0 0 10px; font-size:18px; font-weight:600; }
+  h1 span { color:var(--accent); }
+  .stats { color:var(--muted); font-size:13px; margin-left:8px; font-weight:400; }
+  .tabs { display:flex; gap:6px; margin-bottom:10px; }
+  .tab { background:var(--bg); color:var(--muted); border:1px solid var(--border); border-radius:8px 8px 0 0;
+    padding:6px 16px; cursor:pointer; font-weight:600; }
+  .tab.on { color:var(--text); border-bottom-color:var(--accent); background:var(--panel); }
+  .filters { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  select, button.toggle { background:var(--bg); color:var(--text); border:1px solid var(--border);
+    border-radius:8px; padding:7px 12px; font-size:13px; cursor:pointer; }
+  button.toggle.on { background:var(--accent); color:#111; border-color:var(--accent); font-weight:600; }
+  .banner { background:#3d1a1a; color:#ffb3b3; padding:10px 20px; border-bottom:1px solid #5c2626; display:none; }
+  main { padding:20px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:16px; }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
+  .vidwrap { position:relative; aspect-ratio:9/16; background:#000; }
+  .vidwrap video { width:100%; height:100%; object-fit:cover; display:block; }
+  .vidwrap .novid { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:12px; }
+  .badges { position:absolute; top:8px; left:8px; display:flex; gap:6px; flex-wrap:wrap; }
+  .badge { font-size:11px; font-weight:600; padding:3px 8px; border-radius:20px; color:#fff; }
+  .badge.genre { background:rgba(240,136,62,.92); color:#111; }
+  .badge.cat { background:rgba(88,166,255,.9); }
+  .badge.instagram { background:rgba(214,51,108,.92); }
+  .badge.pinterest { background:rgba(200,35,44,.92); }
+  .dot { position:absolute; top:8px; right:8px; width:9px; height:9px; border-radius:50%; background:var(--muted); box-shadow:0 0 0 2px rgba(0,0,0,.4); }
+  .dot.dl { background:var(--ok); }
+  .meta { padding:9px 11px; font-size:12px; }
+  .meta .author { font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .meta .sub { color:var(--muted); margin-top:3px; display:flex; justify-content:space-between; gap:8px; }
+  .meta a { color:var(--accent); text-decoration:none; }
+  .more { display:block; margin:24px auto; }
+  .empty { color:var(--muted); text-align:center; padding:60px 20px; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid var(--border); font-size:13px; }
+  th { color:var(--muted); font-weight:600; }
+  td .pc { display:inline-block; min-width:26px; text-align:center; background:var(--accent); color:#111; border-radius:6px; padding:1px 6px; font-weight:700; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🎬 Content Sourcing <span id="counts" class="stats"></span></h1>
+  <div class="tabs">
+    <button class="tab on" id="tab-videos">Videos</button>
+    <button class="tab" id="tab-creators">Creators</button>
+  </div>
+  <div class="filters">
+    <select id="genre"><option value="">All genres</option></select>
+    <select id="god"><option value="">All gods</option></select>
+    <select id="platform"><option value="">All platforms</option></select>
+    <select id="actor"><option value="">All actors</option></select>
+    <button class="toggle" id="dlonly">Downloaded only</button>
+  </div>
+</header>
+<div class="banner" id="banner"></div>
+<main>
+  <div id="view-videos">
+    <div class="grid" id="grid"></div>
+    <div class="empty hidden" id="empty">No content matches these filters.</div>
+    <button class="more toggle hidden" id="more">Load more</button>
+  </div>
+  <div id="view-creators" class="hidden">
+    <table><thead><tr><th>#</th><th>Creator</th><th>Genre</th><th>Platform</th><th>Posts</th><th>Categories</th></tr></thead>
+    <tbody id="ptbody"></tbody></table>
+    <div class="empty hidden" id="pempty">No creators shortlisted yet.</div>
+  </div>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+let skip = 0, dlonly = false, loading = false, tab = 'videos';
+function esc(s){ return (s==null?'':String(s)).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function fmtNum(n){ if(n==null) return '—'; if(n>=1e6) return (n/1e6).toFixed(1)+'M'; if(n>=1e3) return (n/1e3).toFixed(1)+'K'; return n; }
+function showBanner(m){ const b=$('#banner'); b.textContent='⚠ '+m; b.style.display='block'; }
+
+function fillSelect(sel, label, opts, cur){
+  const e=$(sel); e.innerHTML=`<option value="">All ${label}</option>`;
+  const seen=new Set();
+  opts.forEach(([v,n])=>{ e.add(new Option(`${v} (${n})`,v)); seen.add(v); });
+  if(cur && !seen.has(cur)) e.add(new Option(`${cur} (0)`,cur));  // keep selection even at 0
+  e.value=cur||'';
+}
+async function loadStats(){
+  const cg=$('#genre').value, cgod=$('#god').value, cp=$('#platform').value, ca=$('#actor').value;
+  const p=new URLSearchParams();
+  if(cg) p.set('genre',cg); if(cgod) p.set('category',cgod); if(cp) p.set('platform',cp); if(ca) p.set('actor',ca);
+  const r = await fetch('/api/stats?'+p);
+  if(!r.ok){ const e=await r.json().catch(()=>({})); showBanner(e.error||'Database unreachable'); return; }
+  const s = await r.json();
+  $('#counts').textContent = `— ${s.total} clips match · ${s.downloaded} on Spaces · ${s.profiles} creators`;
+  fillSelect('#genre','genres',s.genres,cg);        // counts reflect the other active filters
+  fillSelect('#god','gods',s.gods||[],cgod);
+  fillSelect('#platform','platforms',s.platforms,cp);
+  fillSelect('#actor','actors',s.actors||[],ca);
+}
+
+function card(r){
+  const src = r.cdn_url || r.video_url || '';
+  const plat = r.platform || 'unknown';
+  const vid = src ? `<video autoplay loop muted controls playsinline src="${esc(src)}"></video>` : `<div class="novid">no video url</div>`;
+  const orig = r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">source ↗</a>` : '';
+  const cat = r.category ? `<span class="badge cat">${esc(r.category)}</span>` : '';
+  const res = (r.width && r.height) ? `${r.width}×${r.height}` : '';
+  const hd = r.width ? (r.width>=1080 ? ' 🟢' : ' 🟡') : '';  // ≥1080px wide = full-HD (premium)
+  return `<div class="card"><div class="vidwrap">${vid}
+    <div class="badges"><span class="badge genre">${esc(r.genre||'—')}</span>${cat}<span class="badge ${esc(plat)}">${esc(plat)}</span></div>
+    <span class="dot ${r.cdn_url?'dl':''}"></span></div>
+    <div class="meta"><div class="author">@${esc(r.author||'unknown')}</div>
+    <div class="sub"><span>${esc(r.actor||'')}</span><span>${res}${hd}</span></div>
+    <div class="sub"><span>▶ ${fmtNum(r.views)} · ♥ ${fmtNum(r.likes)}</span>${orig}</div></div></div>`;
+}
+
+async function loadVideos(reset){
+  if(loading) return; loading=true;
+  if(reset){ skip=0; $('#grid').innerHTML=''; }
+  const p=new URLSearchParams();
+  if($('#genre').value) p.set('genre',$('#genre').value);
+  if($('#god').value) p.set('category',$('#god').value);
+  if($('#platform').value) p.set('platform',$('#platform').value);
+  if($('#actor').value) p.set('actor',$('#actor').value);
+  if(dlonly) p.set('downloaded','true');
+  p.set('limit','60'); p.set('skip',skip);
+  const r=await fetch('/api/reels?'+p); loading=false;
+  if(!r.ok){ const e=await r.json().catch(()=>({})); showBanner(e.error||'DB error'); return; }
+  const d=await r.json();
+  $('#grid').insertAdjacentHTML('beforeend', d.reels.map(card).join(''));
+  skip+=d.count;
+  $('#more').classList.toggle('hidden', skip>=d.total);
+  $('#empty').classList.toggle('hidden', skip>0);
+}
+
+async function loadCreators(){
+  const p=new URLSearchParams();
+  if($('#genre').value) p.set('genre',$('#genre').value);
+  if($('#platform').value) p.set('platform',$('#platform').value);
+  const r=await fetch('/api/profiles?'+p);
+  if(!r.ok){ const e=await r.json().catch(()=>({})); showBanner(e.error||'DB error'); return; }
+  const d=await r.json();
+  $('#ptbody').innerHTML = d.profiles.map((x,i)=>`<tr>
+    <td>${i+1}</td><td>@${esc(x.username)}</td><td>${esc(x.genre)}</td><td>${esc(x.platform)}</td>
+    <td><span class="pc">${x.post_count}</span></td><td>${esc((x.categories||[]).join(', '))}</td></tr>`).join('');
+  $('#pempty').classList.toggle('hidden', d.count>0);
+}
+
+async function refresh(){ await loadStats(); if(tab==='videos') loadVideos(true); else loadCreators(); }
+$('#genre').onchange = refresh;
+$('#god').onchange = refresh;
+$('#platform').onchange = refresh;
+$('#actor').onchange = refresh;
+$('#dlonly').onclick = () => { dlonly=!dlonly; $('#dlonly').classList.toggle('on',dlonly); loadVideos(true); };
+$('#more').onclick = () => loadVideos(false);
+$('#tab-videos').onclick = () => setTab('videos');
+$('#tab-creators').onclick = () => setTab('creators');
+function setTab(t){ tab=t;
+  $('#tab-videos').classList.toggle('on',t==='videos'); $('#tab-creators').classList.toggle('on',t==='creators');
+  $('#view-videos').classList.toggle('hidden',t!=='videos'); $('#view-creators').classList.toggle('hidden',t!=='creators');
+  $('#dlonly').style.display = t==='videos' ? '' : 'none';
+  refresh();
+}
+refresh();
+</script>
+</body>
+</html>

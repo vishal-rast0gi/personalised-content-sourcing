@@ -1,0 +1,180 @@
+{
+  "_note": "Per-god / per-genre keyword-search terms for CLEAN cinematic background videos (avoid text/vlog terms). Multi-word phrases -> Pinterest keyword search (searchScope=videos). Edit freely, then: python integrate_keywords.py",
+  "devotion": {
+    "Shiva": [
+      "mahadev background video",
+      "mahakal 4k status",
+      "shiv ji cinematic status",
+      "bholenath aesthetic status",
+      "shiv shankar 4k",
+      "mahadev 3d animation",
+      "mahakaleshwar ujjain aarti",
+      "kashi vishwanath darshan",
+      "kedarnath temple video",
+      "somnath aarti",
+      "shiv mandir darshan",
+      "mahadev status video",
+      "mahakal status video",
+      "bholenath status video",
+      "shiv ji status video",
+      "har har mahadev status",
+      "bam bam bhole status",
+      "om namah shivaya status",
+      "shiv tandav status",
+      "adiyogi shiva video",
+      "nataraja animation video",
+      "shivling status video",
+      "mahashivratri status",
+      "sawan shiv status",
+      "neelkanth mahadev video",
+      "rudra mahadev status",
+      "shambhu status video",
+      "kailash parvat video",
+      "shiv parvati status",
+      "trishul mahadev status",
+      "shiv bhajan status video",
+      "trimbakeshwar darshan",
+      "omkareshwar temple video",
+      "bhimashankar darshan",
+      "grishneshwar aarti",
+      "amarnath yatra video",
+      "baidyanath dham deoghar",
+      "mallikarjuna jyotirlinga",
+      "nageshwar jyotirlinga",
+      "rameshwaram temple video",
+      "neelkanth mahadev rishikesh"
+    ],
+    "Hanuman": [
+      "hanuman ji background video",
+      "hanuman 4k status",
+      "bajrangbali cinematic status",
+      "panchmukhi hanuman 4k",
+      "veer hanuman status",
+      "hanuman 3d animation",
+      "salasar balaji video",
+      "mehandipur balaji darshan",
+      "sankat mochan hanuman aarti",
+      "hanuman garhi ayodhya darshan",
+      "hanuman mandir aarti"
+    ],
+    "Krishna": [
+      "krishna background video",
+      "radha krishna 4k status",
+      "kanha cinematic status",
+      "krishna flute aesthetic",
+      "krishna vrindavan 4k",
+      "little krishna 3d animation",
+      "banke bihari aarti",
+      "dwarkadhish darshan",
+      "prem mandir vrindavan video",
+      "iskcon krishna aarti",
+      "jagannath puri darshan"
+    ],
+    "Khatu Shyam": [
+      "khatu shyam background video",
+      "khatu shyam 4k status",
+      "shyam baba cinematic status",
+      "khatu naresh aesthetic status",
+      "khatu shyam mandir darshan",
+      "khatu shyam aarti",
+      "khatu dham video",
+      "hare ka sahara khatu shyam status"
+    ],
+    "Ganesha": [
+      "ganesh ji background video",
+      "ganpati bappa 4k status",
+      "ganesha cinematic status",
+      "bappa aesthetic status",
+      "ganesha 3d animation",
+      "siddhivinayak aarti",
+      "dagdusheth ganpati darshan",
+      "ganesh mandir darshan"
+    ],
+    "Vishnu": [
+      "vishnu bhagwan background video",
+      "narayan 4k status",
+      "shri hari cinematic status",
+      "vishnu aesthetic status",
+      "vishnu 3d animation",
+      "tirupati balaji darshan",
+      "badrinath temple video",
+      "padmanabhaswamy darshan",
+      "vishnu aarti"
+    ],
+    "Lakshmi": [
+      "lakshmi mata background video",
+      "mahalakshmi 4k status",
+      "laxmi ji cinematic status",
+      "maa lakshmi aesthetic status",
+      "mahalakshmi 3d animation",
+      "mahalakshmi mandir aarti",
+      "kolhapur mahalakshmi darshan",
+      "lakshmi aarti"
+    ],
+    "Suryadev": [
+      "surya dev background video",
+      "surya bhagwan 4k status",
+      "suryadev cinematic status",
+      "surya namaskar aesthetic",
+      "sun god 3d animation",
+      "konark sun temple video",
+      "surya mandir darshan",
+      "chhath puja surya aarti"
+    ]
+  },
+  "genres": {
+    "shayari": [
+      "romantic background video",
+      "love aesthetic status 4k",
+      "rose flower aesthetic video",
+      "rain romantic status",
+      "couple silhouette aesthetic",
+      "candle night aesthetic",
+      "moonlight romantic 4k",
+      "nature love status video",
+      "sad aesthetic background"
+    ],
+    "horoscope": [
+      "galaxy background video",
+      "cosmic space aesthetic 4k",
+      "starry night sky status",
+      "nebula 4k video",
+      "zodiac aesthetic background",
+      "universe stars status",
+      "aurora night sky 4k",
+      "constellation aesthetic video"
+    ],
+    "good_morning": [
+      "good morning nature video",
+      "sunrise aesthetic 4k",
+      "morning flowers dew status",
+      "tea morning aesthetic",
+      "birds morning nature 4k",
+      "misty mountain sunrise video",
+      "green nature morning status"
+    ],
+    "good_evening": [
+      "sunset aesthetic video",
+      "evening golden hour 4k",
+      "evening nature status",
+      "dusk sky aesthetic video",
+      "beach sunset 4k status"
+    ],
+    "good_night": [
+      "moon night aesthetic video",
+      "starry sky 4k status",
+      "night nature calm video",
+      "full moon aesthetic 4k",
+      "peaceful night status video"
+    ],
+    "quotes": [
+      "motivational background video",
+      "mountain aesthetic 4k",
+      "cinematic nature status",
+      "inspirational background video",
+      "ocean waves aesthetic 4k",
+      "forest cinematic status",
+      "sunrise motivation 4k video"
+    ]
+  }
+}

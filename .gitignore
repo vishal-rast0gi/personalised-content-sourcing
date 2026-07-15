@@ -1,0 +1,16 @@
+# Secrets — never commit the real config
+config.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# OS
+.DS_Store
+
+# Local session notes (contain credentials)
+HANDOFF.md
+*.failed.txt
